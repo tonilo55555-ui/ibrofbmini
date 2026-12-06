@@ -1,0 +1,119 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ibrofbmini - Connect with everyone</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#f0f2f5;color:#1c1e21}
+header{background:#1877f2;color:white;padding:14px 5%;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:10}
+.logo{font-size:25px;font-weight:bold}
+header input{padding:11px;border:0;border-radius:22px;width:35%;max-width:300px}
+nav{display:flex;justify-content:space-around;background:white;padding:14px;box-shadow:0 1px 4px #ccc}
+nav a{color:#1877f2;text-decoration:none;font-weight:bold}
+main{max-width:650px;margin:22px auto;padding:0 12px}
+.card{background:white;padding:17px;border-radius:12px;margin-bottom:16px;box-shadow:0 1px 4px #ddd}
+.welcome{background:#1877f2;color:white;padding:25px;border-radius:12px;margin-bottom:17px}
+.welcome h2{margin-bottom:8px}
+textarea{width:100%;height:85px;border:1px solid #ddd;border-radius:9px;padding:12px;resize:vertical;font:inherit}
+button{border:0;border-radius:8px;padding:11px 17px;background:#1877f2;color:white;font-weight:bold;cursor:pointer}
+.postbtn{width:100%;margin-top:10px}
+.posthead{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.avatar{width:40px;height:40px;border-radius:50%;background:#1877f2;color:white;display:grid;place-items:center;font-weight:bold}
+.postbody{line-height:1.5;overflow-wrap:anywhere;margin-bottom:14px}
+.actions{display:flex;gap:12px;border-top:1px solid #eee;padding-top:12px}
+.actions button{background:#f0f2f5;color:#1877f2;flex:1}
+footer{text-align:center;padding:25px;color:#65676b;font-size:13px}
+@media(max-width:480px){header input{width:40%}.logo{font-size:20px}nav{font-size:13px}}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">ibrofbmini</div>
+<input type="search" placeholder="Search ibrofbmini">
+</header>
+
+<nav>
+<a href="#">Home</a>
+<a href="#feed">Explore</a>
+<a href="#create">Create</a>
+<a href="#about">About</a>
+</nav>
+
+<main>
+<section class="welcome">
+<h2>Welcome to ibrofbmini 👋</h2>
+<p>Your world. Your people. Your community.</p>
+</section>
+
+<section class="card" id="create">
+<h3>Create a post</h3>
+<br>
+<textarea id="postText" placeholder="What's happening today?"></textarea>
+<button class="postbtn" onclick="addPost()">Publish post</button>
+</section>
+
+<section id="feed">
+<h3 style="margin-bottom:14px">Your News Feed</h3>
+<div id="posts">
+<div class="card">
+<div class="posthead">
+<div class="avatar">I</div>
+<div><b>ibrofbmini</b><br><small>Welcome post</small></div>
+</div>
+<div class="postbody">Welcome to our new community! 🎉 Share your moments and connect with people.</div>
+<div class="actions">
+<button onclick="likePost(this)">♡ Like</button>
+<button onclick="commentPost()">Comment</button>
+</div>
+</div>
+</div>
+</section>
+
+<section class="card" id="about">
+<h3>About ibrofbmini</h3>
+<br>
+<p>A modern social community designed to bring people together.</p>
+</section>
+</main>
+
+<footer>© 2026 ibrofbmini. Built for everyone.</footer>
+
+<script>
+function addPost(){
+const input=document.getElementById('postText');
+const value=input.value.trim();
+if(!value){alert('Write something first!');return;}
+const card=document.createElement('div');
+card.className='card';
+const head=document.createElement('div');
+head.className='posthead';
+head.innerHTML='<div class="avatar">U</div><b>Community member</b>';
+const body=document.createElement('div');
+body.className='postbody';
+body.textContent=value;
+const actions=document.createElement('div');
+actions.className='actions';
+actions.innerHTML='<button onclick="likePost(this)">♡ Like</button><button onclick="commentPost()">Comment</button>';
+card.append(head,body,actions);
+document.getElementById('posts').prepend(card);
+input.value='';
+}
+function likePost(button){
+if(button.dataset.liked==='yes'){
+button.dataset.liked='no';
+button.textContent='♡ Like';
+}else{
+button.dataset.liked='yes';
+button.textContent='♥ Liked';
+}
+}
+function commentPost(){
+alert('Comments will be added in a future update!');
+}
+</script>
+</body>
+  </html>
+  
